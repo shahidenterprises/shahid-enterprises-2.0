@@ -1,0 +1,207 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(4, 15, 8, 0.99);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  z-index: 9999;
+  display: flex;
+  align-items: flex-start; /* Push to top for long dropdown space */
+  justify-content: center;
+  padding-top: 3vh; /* Strategic spacing for header visibility */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease-out, visibility 0.2s ease-out;
+  overflow: hidden; /* Remove scrollability */
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modalContent {
+  width: 92%;
+  max-height: 90vh; /* Fit within viewport */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transform: translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s ease;
+  border-radius: var(--radius-xl);
+  background: transparent;
+  z-index: 10000;
+  overflow: visible; /* Allow dropdowns to spill out */
+}
+
+/* Size variants */
+.md { max-width: 700px; }
+.lg { max-width: 850px; }
+.xl { max-width: 1000px; }
+
+/* Scrollable variant for forms */
+.scrollable {
+  display: block; /* Override flex for scrolling */
+  overflow-y: auto;
+  padding: 2rem 0;
+}
+
+.visible .modalContent {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.closeButton {
+  position: fixed; /* Fixed so it's always accessible while scrolling a long form */
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  z-index: 10005;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.closeButton:hover {
+  background: var(--color-primary);
+  transform: rotate(90deg);
+  border-color: var(--color-primary);
+}
+
+/* Hide scrollbar for the certificate container */
+.modalContent::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modalContent::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+
+.modalContent::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.modalBody {
+  padding: 2rem 3rem; /* More compact padding */
+}
+
+.modalTitle {
+  text-align: center;
+  margin-bottom: 4rem; /* More space between title and form fields */
+  font-size: 2.25rem;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+}
+
+@media screen and (max-width: 1024px), screen and (max-height: 600px) {
+  .overlay {
+    overflow-y: auto; /* Enable scrolling for the whole modal on mobile/landscape */
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2rem; /* Safety space at the bottom */
+  }
+
+  .modalContent {
+    margin: 1rem auto;
+    width: 90%;
+    max-height: none; /* Let it expand so the overlay handles scrolling */
+  }
+  
+  .closeButton {
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .modalBody {
+    padding: 1.5rem 0.75rem 0.75rem; /* Balanced mobile padding */
+  }
+
+  .modalTitle {
+    font-size: 1.4rem; /* Slightly smaller to save space */
+    margin-bottom: 1rem; /* Less gap below title */
+  }
+}
+
+.navButton {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  z-index: 10010;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.navButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.navButton:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.prevButton {
+  left: 2.5rem;
+}
+
+.nextButton {
+  right: 2.5rem;
+}
+
+@media (max-width: 1024px) {
+  .navButton {
+    width: 46px;
+    height: 46px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.7); /* Slightly darker for better mobile contrast */
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .navButton:hover {
+    transform: scale(1.1);
+  }
+
+  .navButton:active {
+    transform: scale(0.9);
+  }
+
+  .prevButton {
+    left: 1rem;
+  }
+
+  .nextButton {
+    right: 1rem;
+  }
+}

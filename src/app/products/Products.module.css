@@ -1,0 +1,242 @@
+.productsMain {
+  padding: var(--section-padding) 0;
+}
+
+.productsList {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.productItem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: stretch;
+  background: #fff;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.productItem:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px);
+}
+
+.productItem.reverse {
+  direction: rtl;
+}
+
+.productItem.reverse > * {
+  direction: ltr;
+}
+
+.productImage {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  background: var(--color-bg-alt);
+  overflow: hidden;
+}
+
+.pImg {
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.productItem:hover .pImg {
+  transform: scale(1.06);
+}
+
+.productInfo {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.productInfo h3 {
+  color: var(--color-text);
+  margin-bottom: 0.6rem;
+}
+
+.productInfo > p {
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.productFeatures {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.productFeatures li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.featureCheck {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  background: rgba(11, 93, 30, 0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  margin-top: 2px;
+}
+
+/* Packaging Section */
+.packagingSection {
+  padding: var(--section-padding) 0;
+  background: var(--color-bg-alt);
+}
+
+.packagingGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.packagingCard {
+  padding: 2.25rem 1.75rem;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  text-align: center;
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.packagingCard:hover {
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.packagingIcon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1.15rem;
+  background: var(--color-bg-alt);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+}
+
+.packagingCard h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.packagingCard p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* CTA */
+.productsCta {
+  padding: 5rem 0;
+  background: var(--color-primary);
+  text-align: center;
+}
+
+.productsCta h2 {
+  color: #fff;
+  margin-bottom: 0.75rem;
+}
+
+.productsCta p {
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 1.75rem;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ctaBtns {
+  display: flex;
+  gap: 0.85rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.productInfo .ctaGroup {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.productSpecs {
+  margin: 1.5rem 0 1.75rem;
+  padding: 1.25rem;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.specRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding-bottom: 0.4rem;
+}
+
+.specRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.specLabel {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.specValue {
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .productItem {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .productImage {
+    min-height: 300px;
+  }
+
+  .productItem.reverse {
+    direction: ltr;
+  }
+}
+
+@media (max-width: 768px) {
+  .packagingGrid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+

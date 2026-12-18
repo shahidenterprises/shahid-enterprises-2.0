@@ -1,0 +1,80 @@
+.pageHero {
+  padding: 13rem 0 9rem; /* Increased padding for more spacious feel */
+  background: #000;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: scale(1.05); /* Subtle zoom for depth */
+}
+
+.heroImage {
+  object-fit: cover;
+  opacity: 0.55;
+  filter: saturate(1.1) contrast(1.1) brightness(0.9);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 40%, transparent 60%, rgba(0,0,0,0.8) 100%);
+  z-index: 2;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+  animation: heroReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pageHero h1 {
+  color: #fff;
+  margin-bottom: 1rem;
+  position: relative;
+  letter-spacing: -0.045em;
+  font-size: 4rem; /* Larger, more impactful title */
+  font-weight: 800;
+}
+
+.pageHero p {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.25rem;
+  max-width: 650px;
+  margin: 0 auto;
+  position: relative;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .pageHero {
+    padding: 10rem 0 6rem;
+  }
+  
+  .pageHero h1 {
+    font-size: 2.75rem;
+  }
+  
+  .pageHero p {
+    font-size: 1.1rem;
+    padding: 0 1.5rem;
+  }
+}
