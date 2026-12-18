@@ -9,7 +9,7 @@ import AnimatedSection from '@/components/AnimatedSection';
 export const metadata: Metadata = {
   title: "Natural Sheep & Goat Casings",
   description:
-    "Buy natural sheep and goat casings in bulk from Pakistan. Calibers 14/16mmâ€“26/28mm, grades AAâ€“C. EU-approved, Halal-certified. Request a sample or quote.",
+    "Buy natural sheep and goat casings in bulk from Pakistan. Calibers 14/16mm–26/28mm, grades AA–C. EU-approved, Halal-certified. Request a sample or quote.",
   keywords: [
     "buy natural sheep casings bulk",
     "Afghani sheep casings calibers",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Afghani sheep casings and natural goat casings in all calibers. EU-approved, HACCP-certified, Halal-compliant. Bulk export from Pakistan.",
     url: "https://www.shahid-enterprises.com/products",
-    images: [{ url: "https://www.shahid-enterprises.com/images/afghani_casings.webp", width: 1200, height: 630, alt: "Afghani natural sheep casings sorted by caliber â€” Shahid Enterprises Pakistan" }],
+    images: [{ url: "https://www.shahid-enterprises.com/images/afghani_casings.webp", width: 1200, height: 630, alt: "Afghani natural sheep casings sorted by caliber — Shahid Enterprises Pakistan" }],
   },
   alternates: {
     canonical: 'https://www.shahid-enterprises.com/products',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const products = [
   {
     title: 'Afghani Sheep Casings',
-    desc: 'Our flagship product â€” premium natural sheep casings sourced from certified livestock, processed under strict quality controls, and available in all standard calibers.',
+    desc: 'Our flagship product — premium natural sheep casings sourced from certified livestock, processed under strict quality controls, and available in all standard calibers.',
     features: [
       'Available calibers: 14/16mm to 26/28mm',
       'Salted and dry-salted variants',
@@ -280,7 +280,7 @@ export default function ProductsPage() {
             <h2>Need a Custom Solution?</h2>
             <p>Our export team is ready to discuss your specific requirements and provide competitive quotes.</p>
             <div className={styles.ctaBtns}>
-              <Link href="/contact" id="products-footer-cta-quote" className="btn btn--accent btn--large">Get a Quote â†’</Link>
+              <Link href="/contact" id="products-footer-cta-quote" className="btn btn--accent btn--large">Get a Quote →</Link>
               <Link href="/certifications" id="products-footer-cta-certs" className="btn btn--secondary btn--large">View Certifications</Link>
             </div>
           </AnimatedSection>

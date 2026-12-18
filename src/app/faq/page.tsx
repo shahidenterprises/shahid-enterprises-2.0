@@ -8,7 +8,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Natural Casings Export FAQ',
   description:
-    "Answers to buyers' questions about natural sheep and goat casings from Pakistan. MOQ, calibers 14/16mmâ€“26/28mm, payment terms, shipping, Halal certification.",
+    "Answers to buyers' questions about natural sheep and goat casings from Pakistan. MOQ, calibers 14/16mm–26/28mm, payment terms, shipping, Halal certification.",
   keywords: [
     "sheep casings MOQ minimum order",
     "natural casings caliber sizes",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Natural Casings Export FAQ',
     description:
-      "Everything buyers need to know about ordering natural sheep casings and goat casings from Shahid Enterprises â€” calibers, MOQ, payment terms, shipping, and certifications.",
+      "Everything buyers need to know about ordering natural sheep casings and goat casings from Shahid Enterprises — calibers, MOQ, payment terms, shipping, and certifications.",
     url: "https://www.shahid-enterprises.com/faq",
     images: [{ url: "https://www.shahid-enterprises.com/images/hero_home_8k.webp", width: 1200, height: 630 }],
   },
@@ -73,7 +73,7 @@ const faqSections = [
       },
       {
         q: 'How long does shipping take?',
-        a: 'Sea freight to Europe typically takes 25â€“35 days. Gulf shipments take approximately 10â€“20 days. Air freight is available for urgent orders.',
+        a: 'Sea freight to Europe typically takes 25–35 days. Gulf shipments take approximately 10–20 days. Air freight is available for urgent orders.',
       },
       {
         q: 'What shipping and export documents do you provide?',
@@ -145,7 +145,7 @@ export default function FAQPage() {
               {
                 "@type": "Question",
                 "name": "How long does shipping take?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Sea freight to Europe typically takes 25â€“35 days. Gulf shipments take approximately 10â€“20 days. Air freight is available for urgent orders." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Sea freight to Europe typically takes 25–35 days. Gulf shipments take approximately 10–20 days. Air freight is available for urgent orders." }
               },
               {
                 "@type": "Question",

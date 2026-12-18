@@ -89,7 +89,7 @@ const testimonials = [
   {
     text: "We placed our first trial order 5 years ago and they are now our primary natural casing supplier for our entire range. Competitive prices, excellent quality, and a dedicated team that truly understands the nuances of the international meat industry. We look forward to many more years of partnership.",
     author: "Andrzej Kowalski",
-    company: "Polski WÄ™dliny",
+    company: "Polski Wędliny",
     country: "Poland",
     rating: 5,
   },
@@ -172,7 +172,7 @@ export default function TestimonialsPage() {
             <h2>Join Our Growing Network</h2>
             <p>Discover why leading meat processors in Europe and the Gulf choose Shahid Enterprises as their preferred supplier.</p>
             <Link href="/contact" id="testimonials-footer-cta-contact" className="btn btn--primary btn--large">
-              Start a Conversation â†’
+              Start a Conversation →
             </Link>
           </AnimatedSection>
         </div>

@@ -51,7 +51,7 @@ export default function AboutPage() {
           <p>Five decades of manufacturing premium natural casings, trusted by meat processors across Europe and the Gulf.</p>
           <div style={{ marginTop: '2rem' }}>
             <Link href="/contact" id="about-hero-cta-quote" className="btn btn--accent">
-              Work With Us â†’
+              Work With Us →
             </Link>
           </div>
         </div>
@@ -87,7 +87,7 @@ export default function AboutPage() {
                   processors across Europe and the Gulf.
                 </p>
                 <p>
-                  Today, Shahid Enterprises stands as a symbol of reliability, quality, and trust â€” 
+                  Today, Shahid Enterprises stands as a symbol of reliability, quality, and trust — 
                   values instilled by our founders and upheld by every member of our team.
                 </p>
               </div>
@@ -107,12 +107,12 @@ export default function AboutPage() {
           </AnimatedSection>
           <div className={styles.timelineList}>
             {[
-              { year: '1970s', title: 'About Us — Natural Casings Since 1970', desc: 'Shahid Enterprises established as a family business, processing and supplying natural casings locally.' },
-              { year: '1980s', title: 'About Us — Natural Casings Since 1970', desc: 'Expanded operations to serve regional markets across Pakistan and neighboring countries.' },
-              { year: '1990s', title: 'About Us — Natural Casings Since 1970', desc: 'Began exporting to Gulf countries and established our first European trade partnerships.' },
-              { year: '2000s', title: 'About Us — Natural Casings Since 1970', desc: 'Achieved EU export license, HACCP certification, and Halal compliance to access premium markets.' },
-              { year: '2010s', title: 'About Us — Natural Casings Since 1970', desc: 'Grown our international presence with modern processing facilities and advanced quality control in key export markets.' },
-              { year: 'Present', title: 'About Us — Natural Casings Since 1970', desc: 'Recognized as one of Pakistan\'s leading natural casing exporters with a focus on sustainability and innovation.' },
+              { year: '1970s', title: 'Family Business Beginnings', desc: 'Shahid Enterprises established as a family business, processing and supplying natural casings locally.' },
+              { year: '1980s', title: 'Regional Expansion', desc: 'Expanded operations to serve regional markets across Pakistan and neighboring countries.' },
+              { year: '1990s', title: 'First Export Markets', desc: 'Began exporting to Gulf countries and established our first European trade partnerships.' },
+              { year: '2000s', title: 'Certified for Premium Markets', desc: 'Achieved EU export license, HACCP certification, and Halal compliance to access premium markets.' },
+              { year: '2010s', title: 'Modern Facilities & Global Presence', desc: 'Grown our international presence with modern processing facilities and advanced quality control in key export markets.' },
+              { year: 'Present', title: 'Leading Exporter Today', desc: 'Recognized as one of Pakistan\'s leading natural casing exporters with a focus on sustainability and innovation.' },
             ].map((item, i) => (
               <AnimatedSection key={i} delay={i * 80}>
                 <div className={styles.timelineItem}>
@@ -134,7 +134,7 @@ export default function AboutPage() {
               <div className={styles.founderImage}>
                 <Image 
                   src="/images/ceo_enhanced.webp" 
-                  alt="Muhammad Abdullah, CEO of Shahid Enterprises â€” Driving global growth in the natural casings industry" 
+                  alt="Muhammad Abdullah, CEO of Shahid Enterprises — Driving global growth in the natural casings industry" 
                   fill 
                   className={styles.stImg}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
@@ -165,7 +165,7 @@ export default function AboutPage() {
             <SectionHeading
               label="Our Values"
               title="What Drives Us Every Day"
-              subtitle="Our core values guide every aspect of our operations â€” from sourcing to delivery."
+              subtitle="Our core values guide every aspect of our operations — from sourcing to delivery."
             />
           </AnimatedSection>
           <div className={styles.valuesGrid}>
@@ -174,42 +174,42 @@ export default function AboutPage() {
                 icon: (
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 ),
-                title: 'About Us — Natural Casings Since 1970',
+                title: 'Tested Before Every Shipment',
                 desc: 'Every batch is tested and inspected against rigorous international standards before shipment.',
               },
               {
                 icon: (
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
                 ),
-                title: 'About Us — Natural Casings Since 1970',
+                title: 'Long-Term Client Relationships',
                 desc: 'We build long-term relationships with our clients, treating each supplier partnership with care.',
               },
               {
                 icon: (
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
                 ),
-                title: 'About Us — Natural Casings Since 1970',
+                title: 'EU, HACCP & Halal Compliance',
                 desc: 'EU, HACCP, and Halal compliance ensures our products meet the highest regulatory benchmarks in our target markets.',
               },
               {
                 icon: (
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                 ),
-                title: 'About Us — Natural Casings Since 1970',
-                desc: 'Honest business practices, transparent pricing, and reliable delivery â€” always.',
+                title: 'Honest, Transparent Business',
+                desc: 'Honest business practices, transparent pricing, and reliable delivery — always.',
               },
               {
                 icon: (
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 ),
-                title: 'About Us — Natural Casings Since 1970',
+                title: 'Investing in Technology & Training',
                 desc: 'We invest in technology, training, and process optimization to stay at the industry forefront.',
               },
               {
                 icon: (
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
                 ),
-                title: 'About Us — Natural Casings Since 1970',
+                title: 'Responsible Sourcing',
                 desc: 'Responsible sourcing and eco-conscious processing methods for a better industry future.',
               },
             ].map((item, i) => (
@@ -238,10 +238,10 @@ export default function AboutPage() {
           </AnimatedSection>
           <div className={styles.qualityGrid}>
             {[
-              { num: '01', title: 'About Us — Natural Casings Since 1970', desc: 'Premium raw materials selected from certified slaughterhouses under strict veterinary supervision.' },
-              { num: '02', title: 'About Us — Natural Casings Since 1970', desc: 'State-of-the-art cleaning, grading, and caliber sorting using modern equipment and techniques.' },
-              { num: '03', title: 'About Us — Natural Casings Since 1970', desc: 'Multi-point quality checks at every stage â€” visual, measurement, and laboratory testing.' },
-              { num: '04', title: 'About Us — Natural Casings Since 1970', desc: 'Export-grade packaging with proper salting, sealing, and temperature-controlled storage.' },
+              { num: '01', title: 'Certified Raw Materials', desc: 'Premium raw materials selected from certified slaughterhouses under strict veterinary supervision.' },
+              { num: '02', title: 'Cleaning, Grading & Sorting', desc: 'State-of-the-art cleaning, grading, and caliber sorting using modern equipment and techniques.' },
+              { num: '03', title: 'Multi-Point Quality Checks', desc: 'Multi-point quality checks at every stage — visual, measurement, and laboratory testing.' },
+              { num: '04', title: 'Salting, Sealing & Packaging', desc: 'Export-grade packaging with proper salting, sealing, and temperature-controlled storage.' },
             ].map((step, i) => (
               <AnimatedSection key={i} delay={i * 100}>
                 <div className={styles.qualityStep}>
@@ -270,7 +270,7 @@ export default function AboutPage() {
               <div className={styles.galleryItem}>
                 <Image 
                   src="/images/factory_interior_1.webp" 
-                  alt="Natural sheep casing grading and caliber sorting facility â€” Shahid Enterprises, Multan Pakistan"
+                  alt="Natural sheep casing grading and caliber sorting facility — Shahid Enterprises, Multan Pakistan"
                   fill
                   className={styles.stImg}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 300px"
@@ -292,7 +292,7 @@ export default function AboutPage() {
               <div className={styles.galleryItem}>
                 <Image 
                   src="/images/factory_interior_3.webp" 
-                  alt="Export-grade natural casings quality inspection and packaging â€” Shahid Enterprises Multan"
+                  alt="Export-grade natural casings quality inspection and packaging — Shahid Enterprises Multan"
                   fill
                   className={styles.stImg}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 300px"
@@ -303,7 +303,7 @@ export default function AboutPage() {
               <div className={styles.galleryItem}>
                 <Image 
                   src="/images/factory_interior_4.webp" 
-                  alt="Salting and barrel packaging of natural sheep casings for international export â€” Shahid Enterprises"
+                  alt="Salting and barrel packaging of natural sheep casings for international export — Shahid Enterprises"
                   fill
                   className={styles.stImg}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 300px"
@@ -355,43 +355,43 @@ export default function AboutPage() {
             {[
                 { 
                   num: '01', 
-                  title: 'About Us — Natural Casings Since 1970', 
+                  title: 'Send Your Requirements', 
                   desc: 'Fill out our contact form or WhatsApp us with your required calibers and specifications.',
                   icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 },
                 { 
                   num: '02', 
-                  title: 'About Us — Natural Casings Since 1970', 
+                  title: 'Competitive Quote in 24 Hours', 
                   desc: 'Our export team reviews your requirements and provides a competitive quote within 24 hours.',
                   icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M16 8l2-2 2 2M12 18l-2-2-2 2M8 12l2-2 2 2"/></svg>
                 },
                 { 
                   num: '03', 
-                  title: 'About Us — Natural Casings Since 1970', 
+                  title: 'Request Trial Samples', 
                   desc: 'New buyers can request trial samples to verify our premium quality and sorting standards.',
                   icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3v18h18"/><polyline points="18 17 12 11 8 15 3 10"/></svg>
                 },
                 { 
                   num: '04', 
-                  title: 'About Us — Natural Casings Since 1970', 
+                  title: 'Confirm Order & Payment Terms', 
                   desc: 'Once samples are approved, we finalize the purchase order and mutually agreed payment terms.',
                   icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 },
                 { 
                   num: '05', 
-                  title: 'About Us — Natural Casings Since 1970', 
+                  title: 'HACCP-Monitored Processing', 
                   desc: 'HACCP-monitored processing begins, with rigorous grading and sanitation protocols at every step.',
                   icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 },
                 { 
                   num: '06', 
-                  title: 'About Us — Natural Casings Since 1970', 
+                  title: 'Export Documents & Certificates', 
                   desc: 'All necessary health, halal, and export certificates are prepared for seamless customs clearance.',
                   icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 },
                 { 
                   num: '07', 
-                  title: 'About Us — Natural Casings Since 1970', 
+                  title: 'Tracked Sea & Air Delivery', 
                   desc: 'Tracked sea or air freight delivery ensures your order arrives on time and in perfect condition.',
                   icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
                 },
