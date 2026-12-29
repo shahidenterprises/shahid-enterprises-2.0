@@ -1,11 +1,11 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './Testimonials.module.css';
 import heroStyles from '../PageHero.module.css';
 import SectionHeading from '@/components/SectionHeading';
 import AnimatedSection from '@/components/AnimatedSection';
-import TestimonialCard from '@/components/TestimonialCard';
+import TestimonialRotatingStack from '@/components/TestimonialRotatingStack';
 
 export const metadata: Metadata = {
   title: 'Client Testimonials & Buyer Reviews',
@@ -155,13 +155,7 @@ export default function TestimonialsPage() {
               </p>
             </div>
           </AnimatedSection>
-          <div className={styles.testimonialsGrid}>
-            {testimonials.map((t, i) => (
-              <AnimatedSection key={i} delay={(i % 3) * 100}>
-                <TestimonialCard {...t} />
-              </AnimatedSection>
-            ))}
-          </div>
+          <TestimonialRotatingStack items={testimonials} />
         </div>
       </section>
 

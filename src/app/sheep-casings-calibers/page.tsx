@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import styles from '@/app/Home.module.css';
 import heroStyles from '@/app/PageHero.module.css';
-import SectionHeading from '@/components/SectionHeading';
-import AnimatedSection from '@/components/AnimatedSection';
 
 export const metadata: Metadata = {
   title: "Sheep Casing Calibers & Sausage Matrix",
@@ -87,78 +84,84 @@ export default function SheepCasingCalibersPage() {
         </div>
       </section>
 
-      <section className={styles.packagingSection}>
+      <section className="specContentSection">
         <div className="container">
           <h2>Caliber Specification Table</h2>
           <p>Match caliber to sausage type for consistent stuffing, uniform cooking, and professional results.</p>
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1.5rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                <th style={{ padding: '0.5rem 1rem', textAlign: 'left' }}>Caliber</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Strands/Hank</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Hank (m/yd)</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Meat Yield (kg)</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Sausage Type</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {caliberSpecs.map((row, i) => (
-                <tr key={i} style={{ borderBottom: i % 2 === 0 ? '1px solid #e9ecef' : 'none' }}>
-                  <td style={{ padding: '0.5rem 1rem' }}>{row.mm}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.strands}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.hank}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.meatYield}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.sausage}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.notes}</td>
+          <div className="specTableWrap">
+            <table className="specTable">
+              <thead>
+                <tr>
+                  <th>Caliber</th>
+                  <th>Strands/Hank</th>
+                  <th>Hank (m/yd)</th>
+                  <th>Meat Yield (kg)</th>
+                  <th>Sausage Type</th>
+                  <th>Notes</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {caliberSpecs.map((row, i) => (
+                  <tr key={i}>
+                    <td>{row.mm}</td>
+                    <td>{row.strands}</td>
+                    <td>{row.hank}</td>
+                    <td>{row.meatYield}</td>
+                    <td>{row.sausage}</td>
+                    <td>{row.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <h2>Hank & Yield Specifications</h2>
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1.5rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                <th style={{ padding: '0.5rem 1rem', textAlign: 'left' }}>Specification</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              {hankSpecs.map((row, i) => (
-                <tr key={i} style={{ borderBottom: i % 2 === 0 ? '1px solid #e9ecef' : 'none' }}>
-                  <td style={{ padding: '0.5rem 1rem' }}>{row.spec}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.value}</td>
+          <div className="specTableWrap">
+            <table className="specTable">
+              <thead>
+                <tr>
+                  <th>Specification</th>
+                  <th>Value</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {hankSpecs.map((row, i) => (
+                  <tr key={i}>
+                    <td>{row.spec}</td>
+                    <td>{row.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <h2>Preservation Type Comparison</h2>
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1.5rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                <th style={{ padding: '0.5rem 1rem', textAlign: 'left' }}>Preservation</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Shelf Life</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Storage Temp</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {preservationTable.map((row, i) => (
-                <tr key={i} style={{ borderBottom: i % 2 === 0 ? '1px solid #e9ecef' : 'none' }}>
-                  <td style={{ padding: '0.5rem 1rem' }}>{row.type}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.shelfLife}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.storage}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.notes}</td>
+          <div className="specTableWrap">
+            <table className="specTable">
+              <thead>
+                <tr>
+                  <th>Preservation</th>
+                  <th>Shelf Life</th>
+                  <th>Storage Temp</th>
+                  <th>Notes</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {preservationTable.map((row, i) => (
+                  <tr key={i}>
+                    <td>{row.type}</td>
+                    <td>{row.shelfLife}</td>
+                    <td>{row.storage}</td>
+                    <td>{row.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <section style={{ padding: 'var(--section-padding) 0' }}>
+      <section className="specCtaSection">
         <div className="container">
           <h2>Ready to Source Certified Casings?</h2>
           <p>

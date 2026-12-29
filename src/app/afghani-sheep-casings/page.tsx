@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import styles from '@/app/Home.module.css';
 import heroStyles from '@/app/PageHero.module.css';
-import SectionHeading from '@/components/SectionHeading';
-import AnimatedSection from '@/components/AnimatedSection';
 
 export const metadata: Metadata = {
   title: "Afghani Sheep Casings Exporter",
@@ -82,34 +79,36 @@ export default function AfghaniSheepCasingsPage() {
         </div>
       </section>
 
-      <section className={styles.packagingSection}>
+      <section className="specContentSection">
         <div className="container">
           <h2>Afghani vs. Standard Sheep Casing Performance Comparison</h2>
-          <table style={{ width: "100%", borderCollapse: "collapse", marginTop: "1.5rem" }}>
-            <thead>
-              <tr style={{ borderBottom: "1px solid #dee2e6" }}>
-                <th style={{ padding: "0.5rem 1rem", textAlign: "left" }}>Feature</th>
-                <th style={{ padding: "0.5rem 1rem" }}>Afghani</th>
-                <th style={{ padding: "0.5rem 1rem" }}>Standard</th>
-                <th style={{ padding: "0.5rem 1rem" }}>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {afghaniPerformanceTable.map((row, i) => (
-                <tr key={i} style={{ borderBottom: i % 2 === 0 ? "1px solid #e9ecef" : "none" }}>
-                  <td style={{ padding: "0.5rem 1rem" }}>{row.feature}</td>
-                  <td style={{ padding: "0.5rem 1rem" }}>{row.afghani}</td>
-                  <td style={{ padding: "0.5rem 1rem" }}>{row.standard}</td>
-                  <td style={{ padding: "0.5rem 1rem" }}>{row.notes}</td>
+          <div className="specTableWrap">
+            <table className="specTable">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Afghani</th>
+                  <th>Standard</th>
+                  <th>Notes</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {afghaniPerformanceTable.map((row, i) => (
+                  <tr key={i}>
+                    <td>{row.feature}</td>
+                    <td>{row.afghani}</td>
+                    <td>{row.standard}</td>
+                    <td>{row.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <h2>Processing & Export Flow from Afghanistan → Multan → EU/GCC Ports</h2>
-          <ol style={{ paddingLeft: "2rem", marginTop: "1.5rem" }}>
-            {afghaniProcessingFlow.map((item, i) => (
-              <li key={item.step} style={{ marginBottom: "0.75rem" }}>
+          <ol className="specList">
+            {afghaniProcessingFlow.map((item) => (
+              <li key={item.step}>
                 <strong>{item.step}.</strong> {item.title}: {item.desc}
               </li>
             ))}
@@ -122,7 +121,7 @@ export default function AfghaniSheepCasingsPage() {
         </div>
       </section>
 
-      <section style={{ padding: "var(--section-padding) 0" }}>
+      <section className="specCtaSection">
         <div className="container">
           <h2>Request Samples or Bulk Pricing</h2>
           <p>

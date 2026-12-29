@@ -1,45 +1,70 @@
 .badge {
+  position: relative;
+  overflow: hidden;
   text-align: center;
   padding: 2rem;
-  background: #fff;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
-  transition: all var(--transition-base);
+  background: #171717;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(85% 65% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
 }
 
 .badge:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-3px);
-  border-color: var(--color-primary);
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+}
+
+.badge:hover::before {
+  opacity: 1;
 }
 
 .iconWrap {
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   margin: 0 auto 1.15rem;
-  background: var(--color-bg-alt);
-  border-radius: 50%;
+  background: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #ffffff;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.badge:hover .iconWrap {
+  transform: translateY(-2px) scale(1.06);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .iconWrap svg {
   width: 24px;
   height: 24px;
-  color: var(--color-primary);
+  color: #ffffff;
 }
 
 .badge h4 {
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
   letter-spacing: -0.01em;
 }
 
 .badge p {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   line-height: 1.55;
-  color: var(--color-text-light);
+  color: #a3a3a3;
 }

@@ -21,7 +21,7 @@ const certs = [
     tag: 'EU Approved',
     isEu: true,
     icon: (
-      <img src="/images/eu_logo.svg" alt="EU Export Licensed" width="20" height="20" />
+      <img src="/images/eu_logo.svg" alt="EU Export Licensed" width="20" height="20" style={{ filter: 'brightness(0) invert(1)' }} />
     ),
   },
   {
@@ -46,7 +46,7 @@ const certs = [
     tag: 'Halal Compliant',
     isHalal: true,
     icon: (
-      <img src="/images/halal_logo_new.webp" alt="Halal Certified" width="24" height="24" />
+      <img src="/images/halal_logo_new.webp" alt="Halal Certified" width="22" height="22" style={{ borderRadius: '9999px', objectFit: 'cover' }} />
     ),
   },
   {
@@ -70,14 +70,14 @@ export default function CertsList() {
 
   const handleNext = () => {
     if (!activeModal) return;
-    const currentIndex = certOrder.indexOf(activeModal as any);
+    const currentIndex = certOrder.indexOf(activeModal);
     const nextIndex = (currentIndex + 1) % certOrder.length;
     setActiveModal(certOrder[nextIndex]);
   };
 
   const handlePrev = () => {
     if (!activeModal) return;
-    const currentIndex = certOrder.indexOf(activeModal as any);
+    const currentIndex = certOrder.indexOf(activeModal);
     const prevIndex = (currentIndex - 1 + certOrder.length) % certOrder.length;
     setActiveModal(certOrder[prevIndex]);
   };

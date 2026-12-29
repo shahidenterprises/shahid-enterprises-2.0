@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import styles from '@/app/Home.module.css';
 import heroStyles from '@/app/PageHero.module.css';
-import SectionHeading from '@/components/SectionHeading';
-import AnimatedSection from '@/components/AnimatedSection';
 
 export const metadata: Metadata = {
   title: "Natural Goat Casings for Specialty Sausage",
@@ -78,51 +75,55 @@ export default function GoatCasingsPage() {
         </div>
       </section>
 
-      <section className={styles.packagingSection}>
+      <section className="specContentSection">
         <div className="container">
           <h2>Caliber-to-Sausage Pairing Table</h2>
           <p>Match your sausage type to the optimal caliber for consistent stuffing and professional results.</p>
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1.5rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                <th style={{ padding: '0.5rem 1rem', textAlign: 'left' }}>Caliber</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Sausage Type</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {goatCaliberTable.map((row, i) => (
-                <tr key={i} style={{ borderBottom: i % 2 === 0 ? '1px solid #e9ecef' : 'none' }}>
-                  <td style={{ padding: '0.5rem 1rem' }}>{row.mm}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.type}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.notes}</td>
+          <div className="specTableWrap">
+            <table className="specTable">
+              <thead>
+                <tr>
+                  <th>Caliber</th>
+                  <th>Sausage Type</th>
+                  <th>Notes</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {goatCaliberTable.map((row, i) => (
+                  <tr key={i}>
+                    <td>{row.mm}</td>
+                    <td>{row.type}</td>
+                    <td>{row.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <h2>Quality Grade Comparison</h2>
           <p>Wall clarity, tensile strength, and pieces per hank by grade.</p>
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1.5rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                <th style={{ padding: '0.5rem 1rem', textAlign: 'left' }}>Grade</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Wall</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Pieces/Hank</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {goatQualityGrades.map((row, i) => (
-                <tr key={i} style={{ borderBottom: i % 2 === 0 ? '1px solid #e9ecef' : 'none' }}>
-                  <td style={{ padding: '0.5rem 1rem' }}>{row.grade}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.wall}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.pieces}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.notes}</td>
+          <div className="specTableWrap">
+            <table className="specTable">
+              <thead>
+                <tr>
+                  <th>Grade</th>
+                  <th>Wall</th>
+                  <th>Pieces/Hank</th>
+                  <th>Notes</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {goatQualityGrades.map((row, i) => (
+                  <tr key={i}>
+                    <td>{row.grade}</td>
+                    <td>{row.wall}</td>
+                    <td>{row.pieces}</td>
+                    <td>{row.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <h2>Preservation & Storage</h2>
           <p>
@@ -133,7 +134,7 @@ export default function GoatCasingsPage() {
         </div>
       </section>
 
-      <section style={{ padding: 'var(--section-padding) 0' }}>
+      <section className="specCtaSection">
         <div className="container">
           <h2>Request Samples or Bulk Pricing</h2>
           <p>

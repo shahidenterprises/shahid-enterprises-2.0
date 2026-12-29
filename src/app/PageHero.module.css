@@ -1,44 +1,44 @@
 .pageHero {
-  padding: 13rem 0 9rem; /* Increased padding for more spacious feel */
-  background: #000;
+  padding: 12rem 0 7.5rem;
+  background: #000000;
   text-align: center;
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .heroBg {
   position: absolute;
   inset: 0;
   z-index: 1;
-  transform: scale(1.05); /* Subtle zoom for depth */
+  transform: scale(1.03);
 }
 
 .heroImage {
   object-fit: cover;
-  opacity: 0.55;
-  filter: saturate(1.1) contrast(1.1) brightness(0.9);
+  opacity: 0.34;
 }
 
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 40%, transparent 60%, rgba(0,0,0,0.8) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.55) 50%, #000000 100%);
   z-index: 2;
 }
 
 .heroContent {
   position: relative;
   z-index: 3;
-  animation: heroReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: heroReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes heroReveal {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(25px);
   }
   to {
     opacity: 1;
@@ -47,34 +47,34 @@
 }
 
 .pageHero h1 {
-  color: #fff;
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
   position: relative;
-  letter-spacing: -0.045em;
-  font-size: 4rem; /* Larger, more impactful title */
-  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  background-image: radial-gradient(61.17% 178.53% at 38.83% -13.54%, #3b3b3b 0%, #888787 12.61%, #ffffff 50%, #888787 80%, #3b3b3b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .pageHero p {
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 1.25rem;
-  max-width: 650px;
+  color: #a3a3a3;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  max-width: 640px;
   margin: 0 auto;
   position: relative;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 @media (max-width: 768px) {
   .pageHero {
-    padding: 10rem 0 6rem;
+    padding: 8.5rem 0 5rem;
   }
-  
-  .pageHero h1 {
-    font-size: 2.75rem;
-  }
-  
+
   .pageHero p {
-    font-size: 1.1rem;
-    padding: 0 1.5rem;
+    font-size: 1rem;
+    padding: 0 0.75rem;
   }
 }

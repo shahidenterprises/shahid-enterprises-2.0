@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import styles from '@/app/Home.module.css';
 import heroStyles from '@/app/PageHero.module.css';
-import SectionHeading from '@/components/SectionHeading';
-import AnimatedSection from '@/components/AnimatedSection';
 
 export const metadata: Metadata = {
   title: "Halal Sheep Casings Exporter GCC",
@@ -82,13 +79,13 @@ export default function GulfPage() {
         </div>
       </section>
 
-      <section style={{ padding: 'var(--section-padding) 0' }}>
+      <section className="specContentSection">
         <div className="container">
           <h2>Required GCC Documentation</h2>
           <p>All shipments to GCC countries require the following documents for customs clearance:</p>
-          <ul style={{ paddingLeft: '2rem', marginTop: '1.5rem' }}>
+          <ul className="specList">
             {gulfDocs.map((doc, i) => (
-              <li key={i} style={{ marginBottom: '0.5rem' }}>
+              <li key={i}>
                 <strong>{doc.title}.</strong> {doc.desc}
               </li>
             ))}
@@ -96,9 +93,9 @@ export default function GulfPage() {
 
           <h2>GCC Regulatory Compliance</h2>
           <p>Our facility meets all Gulf market requirements:</p>
-          <ul style={{ paddingLeft: '2rem', marginTop: '1.5rem' }}>
+          <ul className="specList">
             {gulfRegulations.map((reg, i) => (
-              <li key={i} style={{ marginBottom: '0.5rem' }}>
+              <li key={i}>
                 <strong>{reg.title}.</strong> {reg.desc}
               </li>
             ))}
@@ -106,26 +103,28 @@ export default function GulfPage() {
 
           <h2>Shipping & Logistics to GCC</h2>
           <p>Temperature-controlled options for every timeline:</p>
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1.5rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                <th style={{ padding: '0.5rem 1rem', textAlign: 'left' }}>Method</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Transit Time</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Temperature</th>
-              </tr>
-            </thead>
-            <tbody>
-              {gulfShipping.map((ship, i) => (
-                <tr key={i} style={{ borderBottom: i % 2 === 0 ? '1px solid #e9ecef' : 'none' }}>
-                  <td style={{ padding: '0.5rem 1rem' }}>{ship.method}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{ship.time}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{ship.temp}</td>
+          <div className="specTableWrap">
+            <table className="specTable">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Transit Time</th>
+                  <th>Temperature</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {gulfShipping.map((ship, i) => (
+                  <tr key={i}>
+                    <td>{ship.method}</td>
+                    <td>{ship.time}</td>
+                    <td>{ship.temp}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '2.5rem' }}>
             <Link href="/contact" className="btn btn--primary btn--large">
               Request GCC Documentation
             </Link>

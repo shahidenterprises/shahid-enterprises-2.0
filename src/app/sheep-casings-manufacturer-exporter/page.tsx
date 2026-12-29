@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import styles from '@/app/Home.module.css';
 import heroStyles from '@/app/PageHero.module.css';
-import SectionHeading from '@/components/SectionHeading';
-import AnimatedSection from '@/components/AnimatedSection';
 
 export const metadata: Metadata = {
   title: "Sheep Casings Manufacturer & Exporter",
@@ -88,56 +85,60 @@ export default function SheepCasingsManufacturerExporterPage() {
         </div>
       </section>
 
-      <section style={{ padding: 'var(--section-padding) 0' }}>
+      <section className="specContentSection">
         <div className="container">
           <h2>Direct Manufacturer Credentials & Export Capacity</h2>
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1.5rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                <th style={{ padding: '0.5rem 1rem', textAlign: 'left' }}>Credential</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Value</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Category</th>
-              </tr>
-            </thead>
-            <tbody>
-              {manufacturerCredentials.map((row, i) => (
-                <tr key={i} style={{ borderBottom: i % 2 === 0 ? '1px solid #e9ecef' : 'none' }}>
-                  <td style={{ padding: '0.5rem 1rem' }}>{row.label}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.value}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.category}</td>
+          <div className="specTableWrap">
+            <table className="specTable">
+              <thead>
+                <tr>
+                  <th>Credential</th>
+                  <th>Value</th>
+                  <th>Category</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {manufacturerCredentials.map((row, i) => (
+                  <tr key={i}>
+                    <td>{row.label}</td>
+                    <td>{row.value}</td>
+                    <td>{row.category}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <h2>7-Step Factory Processing & Export Documentation Checklist</h2>
-          <ol style={{ paddingLeft: '2rem', marginTop: '1.5rem' }}>
-            {processingSteps.map((step, i) => (
-              <li key={step.num} style={{ marginBottom: '0.75rem' }}>
+          <ol className="specList">
+            {processingSteps.map((step) => (
+              <li key={step.num}>
                 <strong>{step.num}.</strong> {step.title}: {step.desc}
               </li>
             ))}
           </ol>
 
           <h2>Export Capacity Summary</h2>
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1.5rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                <th style={{ padding: '0.5rem 1rem', textAlign: 'left' }}>Item</th>
-                <th style={{ padding: '0.5rem 1rm' }}>Specification</th>
-              </tr>
-            </thead>
-            <tbody>
-              {exportCapacity.map((row, i) => (
-                <tr key={i} style={{ borderBottom: i % 2 === 0 ? '1px solid #e9ecef' : 'none' }}>
-                  <td style={{ padding: '0.5rem 1rem' }}>{row.label}</td>
-                  <td style={{ padding: '0.5rem 1rm' }}>{row.value}</td>
+          <div className="specTableWrap">
+            <table className="specTable">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Specification</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {exportCapacity.map((row, i) => (
+                  <tr key={i}>
+                    <td>{row.label}</td>
+                    <td>{row.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '2.5rem' }}>
             <Link href="/contact" className="btn btn--primary btn--large">
               Request a Quote
             </Link>

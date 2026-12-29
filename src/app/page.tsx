@@ -36,14 +36,15 @@ export const metadata: Metadata = {
   },
 };
 import Image from 'next/image';
-import styles from './Home.module.css';
-import SectionHeading from '@/components/SectionHeading';
-import AnimatedSection from '@/components/AnimatedSection';
-import StatCounter from '@/components/StatCounter';
-import TestimonialCard from '@/components/TestimonialCard';
-import CertificationStrip from '@/components/CertificationStrip';
+import tpl from './home/HomeTemplate.module.css';
+import HomeSectionHeading from '@/components/home/HomeSectionHeading';
+import HomeReveal from '@/components/home/HomeReveal';
+import HomeStatCounter from '@/components/home/HomeStatCounter';
+import HomeCertStrip from '@/components/home/HomeCertStrip';
 import { EUFlag, UAEFlag } from '@/components/MarketIcons';
-import WhyChooseUsGrid from '@/components/WhyChooseUsGrid';const testimonials = [
+import HomeBento from '@/components/home/HomeBento';
+import HomeTestimonialDeck from '@/components/home/HomeTestimonialDeck';
+const testimonials = [
   {
     text: "Shahid Enterprises has been our trusted supplier for over 8 years. Their casings are consistently high quality and meet all EU standards. Highly recommended for any serious meat processor.",
     author: "Hans Mueller",
@@ -69,185 +70,203 @@ import WhyChooseUsGrid from '@/components/WhyChooseUsGrid';const testimonials = 
 
 export default function HomePage() {
   return (
-    <>
+    <div className={tpl.home}>
       {/* ---- HERO ---- */}
-      <section className={styles.hero} id="hero">
-        <div className={styles.heroBg}>
+      <section className={tpl.hero} id="hero">
+        <div className={tpl.heroBg}>
           <Image 
             src="/images/hero_home_8k.webp" 
             alt="Premium natural sheep casings and goat casings for export — Shahid Enterprises Pakistan" 
             fill 
             priority 
-            className={styles.heroImage}
+            className={tpl.heroImage}
             sizes="100vw"
           />
         </div>
-        <div className={styles.heroPattern} />
-        <div className={styles.heroContent}>
-          <AnimatedSection>
-            <div className={styles.heroBadge}>
+        <div className={tpl.heroPattern} />
+        <div className={tpl.heroContent}>
+          <div className={tpl.heroInner}>
+            <div className={tpl.heroBadge}>
               <span></span> Trusted Since the 1970s
             </div>
             <h1>
               Premium Natural Sheep Casings <em>for Europe & the Gulf</em>
             </h1>
-            <p className={styles.heroSub}>
+            <p className={tpl.heroSub}>
               Pakistan&apos;s leading manufacturer and exporter of high-quality natural sheep &amp; goat casings.
               EU approved, HACCP certified, and Halal compliant — serving international meat processing industries for over 50 years.
             </p>
-            <div className={styles.heroCtas}>
-              <Link href="/contact" id="hero-cta-quote" className="btn btn--accent btn--large">
+            <div className={tpl.heroCtas}>
+              <Link href="/contact" id="hero-cta-quote" className={`${tpl.btn} ${tpl.btnAccent} ${tpl.btnLarge}`}>
                 Get a Quote →
               </Link>
-              <Link href="/products" id="hero-cta-products" className="btn btn--secondary btn--large">
+              <Link href="/products" id="hero-cta-products" className={`${tpl.btn} ${tpl.btnSecondary} ${tpl.btnLarge}`}>
                 View Products
               </Link>
             </div>
-          </AnimatedSection>
+          </div>
         </div>
-        <div className={styles.scrollIndicator}>
+        <div className={tpl.scrollIndicator}>
           <span>Scroll</span>
-          <div className={styles.scrollLine}></div>
+          <div className={tpl.scrollLine}></div>
         </div>
       </section>
 
       {/* ---- STATS BAR ---- */}
-      <section className={styles.statsBar} id="stats">
-        <div className={styles.statsGrid} id="stats-grid">
-          <StatCounter end={50} suffix="+" label="Years Experience" />
-          <StatCounter end={20} suffix="+" label="Export Countries" />
-          <StatCounter end={500} suffix="+" label="Satisfied Clients" />
-          <StatCounter end={100} suffix="%" label="Quality Assured" />
+      <section className={tpl.statsBar} id="stats">
+        <div className={tpl.statsGrid} id="stats-grid">
+          <HomeStatCounter end={50} suffix="+" label="Years Experience" />
+          <HomeStatCounter end={20} suffix="+" label="Export Countries" />
+          <HomeStatCounter end={500} suffix="+" label="Satisfied Clients" />
+          <HomeStatCounter end={100} suffix="%" label="Quality Assured" />
         </div>
       </section>
 
       {/* ---- WHY CHOOSE US ---- */}
-      <section className={styles.whySection} id="why-choose-us">
+      <section className={tpl.whySection} id="why-choose-us">
         <div className="container">
-          <AnimatedSection>
-            <SectionHeading
+          <HomeReveal>
+            <HomeSectionHeading
               label="Why Shahid Enterprises"
               title="Decades of Excellence in Natural Casings"
               subtitle="We combine traditional craftsmanship with modern quality standards to deliver premium casings that meet the highest international benchmarks."
             />
-          </AnimatedSection>
-          <WhyChooseUsGrid />
+          </HomeReveal>
+          <HomeBento />
         </div>
       </section>
 
       {/* ---- PRODUCTS PREVIEW ---- */}
-      <section className={styles.productsPreview} id="products-preview">
+      <section className={tpl.productsPreview} id="products-preview">
         <div className="container">
-          <AnimatedSection>
-            <SectionHeading
+          <HomeReveal>
+            <HomeSectionHeading
               label="Our Products"
               title="Premium Natural Casings"
               subtitle="From traditional sheep casings to custom-sized goat casings — we offer a complete range for global meat processors."
             />
-          </AnimatedSection>
-          <div className={styles.productsGrid} id="products-grid">
-            <AnimatedSection delay={0}>
-              <Link href="/products" id="product-preview-sheep" className={styles.productCard}>
-                <div className={styles.productCardImage}>
+          </HomeReveal>
+          <div className={tpl.productsGrid} id="products-grid">
+            <HomeReveal delay={0}>
+              <Link href="/products" id="product-preview-sheep" className={tpl.productCard}>
+                <div className={tpl.productCardImage}>
                   <Image src="/images/afghani_casings.webp" alt="Premium Afghani sheep casings being processed — natural casings for European and Gulf export" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 450px" />
                 </div>
-                <div className={styles.productCardContent}>
+                <div className={tpl.productCardContent}>
                   <h3>Afghani Casings</h3>
                   <p>Premium quality Afghani sheep casings, sorted by caliber. Available in salted and dry-salted variants for sausage production.</p>
-                  <span className={styles.productCardLink}>Learn More →</span>
+                  <span className={tpl.productCardLink}>Learn More →</span>
                 </div>
               </Link>
-            </AnimatedSection>
-            <AnimatedSection delay={100}>
-              <Link href="/products" id="product-preview-goat" className={styles.productCard}>
-                <div className={styles.productCardImage}>
+            </HomeReveal>
+            <HomeReveal delay={100}>
+              <Link href="/products" id="product-preview-goat" className={tpl.productCard}>
+                <div className={tpl.productCardImage}>
                   <Image src="/images/goat_casings.webp" alt="Halal certified natural goat casings for international meat processors" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 450px" />
                 </div>
-                <div className={styles.productCardContent}>
+                <div className={tpl.productCardContent}>
                   <h3>Goat Casings</h3>
                   <p>High-quality natural goat casings, processed to international food safety standards for specialized products.</p>
-                  <span className={styles.productCardLink}>Learn More →</span>
+                  <span className={tpl.productCardLink}>Learn More →</span>
                 </div>
               </Link>
-            </AnimatedSection>
+            </HomeReveal>
 
           </div>
         </div>
       </section>
 
       {/* ---- CERTIFICATIONS STRIP ---- */}
-      <CertificationStrip />
+      <HomeCertStrip />
 
       {/* ---- GLOBAL MARKETS ---- */}
-      <section className={styles.marketsSection} id="markets-preview">
+      <section className={tpl.marketsSection} id="markets-preview">
         <div className="container">
-          <AnimatedSection>
-            <SectionHeading
+          <HomeReveal>
+            <HomeSectionHeading
               label="Global Reach"
               title="Exporting Across Europe & the Gulf"
               subtitle="Our casings are trusted by meat processors and food manufacturers across Europe and the Gulf."
             />
-          </AnimatedSection>
-          <div className={styles.marketsGrid} id="markets-grid">
-            <AnimatedSection delay={0}>
-              <div className={styles.marketCard} id="market-card-europe">
-                <div className={styles.marketEmoji}>
-                  <EUFlag className={styles.marketIconSvg} />
+          </HomeReveal>
+          <div className={tpl.marketsGrid} id="markets-grid">
+            <HomeReveal delay={0}>
+              <div className={tpl.marketCard} id="market-card-europe">
+                <div className={tpl.marketEmoji}>
+                  <EUFlag className={tpl.marketIconSvg} />
                 </div>
                 <h4>Europe</h4>
                 <p>Germany, Netherlands, UK, France, Italy, Spain, Poland & more</p>
               </div>
-            </AnimatedSection>
-            <AnimatedSection delay={100}>
-              <div className={styles.marketCard} id="market-card-gulf">
-                <div className={styles.marketEmoji}>
-                  <UAEFlag className={styles.marketIconSvg} />
+            </HomeReveal>
+            <HomeReveal delay={100}>
+              <div className={tpl.marketCard} id="market-card-gulf">
+                <div className={tpl.marketEmoji}>
+                  <UAEFlag className={tpl.marketIconSvg} />
                 </div>
                 <h4>Gulf & Middle East</h4>
                 <p>UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman</p>
               </div>
-            </AnimatedSection>
+            </HomeReveal>
           </div>
         </div>
       </section>
 
       {/* ---- TESTIMONIALS ---- */}
-      <section className={styles.testimonialsSection} id="testimonials-preview">
+      <section className={tpl.testimonialsSection} id="testimonials-preview">
         <div className="container">
-          <AnimatedSection>
-            <SectionHeading
+          <HomeReveal>
+            <HomeSectionHeading
               label="Client Testimonials"
               title="Trusted by International Buyers"
               subtitle="Hear from our international partners about their experience working with Shahid Enterprises."
             />
-          </AnimatedSection>
-          <div className={styles.testimonialsGrid} id="testimonials-grid">
-            {testimonials.map((t, i) => (
-              <AnimatedSection key={i} delay={i * 100}>
-                <TestimonialCard {...t} />
-              </AnimatedSection>
-            ))}
+          </HomeReveal>
+          <div className={tpl.deckSection} id="testimonials-grid">
+            <HomeTestimonialDeck items={testimonials} />
           </div>
         </div>
       </section>
 
       {/* ---- CTA BANNER ---- */}
-      <section className={styles.ctaBanner} id="cta-banner">
-        <div className={styles.ctaContent}>
-          <AnimatedSection>
+      <section className={tpl.ctaBanner} id="cta-banner">
+        <svg className={`${tpl.ctaLines} ${tpl.ctaLinesLeft}`} viewBox="0 0 89 800" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ctaLineL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgba(255,255,255,0.25)" />
+              <stop offset="80%" stopColor="rgba(255,255,255,0.35)" />
+              <stop offset="96%" stopColor="#4a6fa5" />
+              <stop offset="100%" stopColor="rgba(74,111,165,0)" />
+            </linearGradient>
+          </defs>
+          <path className={tpl.ctaLine} d="M0.5 115V322L88.5 400V678" stroke="url(#ctaLineL)" strokeWidth="1" />
+        </svg>
+        <svg className={`${tpl.ctaLines} ${tpl.ctaLinesRight}`} viewBox="0 0 89 800" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ctaLineR" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgba(255,255,255,0.25)" />
+              <stop offset="80%" stopColor="rgba(255,255,255,0.35)" />
+              <stop offset="96%" stopColor="#4a6fa5" />
+              <stop offset="100%" stopColor="rgba(74,111,165,0)" />
+            </linearGradient>
+          </defs>
+          <path className={tpl.ctaLine} d="M88.5 115V322L0.5 400V678" stroke="url(#ctaLineR)" strokeWidth="1" />
+        </svg>
+        <div className={tpl.ctaContent}>
+          <HomeReveal>
             <h2>Ready to Source Premium Natural Casings?</h2>
             <p>Connect with our export team today. We respond to all inquiries within 24 hours.</p>
-            <div className={styles.ctaBtns}>
-              <Link href="/contact" id="cta-banner-quote" className="btn btn--accent btn--large">
+            <div className={tpl.ctaBtns}>
+              <Link href="/contact" id="cta-banner-quote" className={`${tpl.btn} ${tpl.btnAccent} ${tpl.btnLarge}`}>
                 Request a Quote →
               </Link>
-              <Link href="/products" id="cta-banner-products" className="btn btn--secondary btn--large">
+              <Link href="/products" id="cta-banner-products" className={`${tpl.btn} ${tpl.btnSecondary} ${tpl.btnLarge}`}>
                 Browse Products
               </Link>
             </div>
-          </AnimatedSection>
+          </HomeReveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -136,25 +136,7 @@ export default function RootLayout({
             "name": "Afghani Sheep Casings",
             "description": "Premium natural sheep casings sourced from Afghani livestock, available in calibers 14/16mm to 26/28mm. Sorted by quality grades AA, A, AB, B, C. Halal certified and EU compliant.",
             "category": "Natural Sheep Casings",
-            "image": "https://www.shahid-enterprises.com/images/afghani_casings.webp",
-            "offers": {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock",
-              "itemCondition": "https://schema.org/NewCondition",
-              "url": "https://www.shahid-enterprises.com/contact",
-              "priceCurrency": "EUR",
-              "price": "0",
-              "priceValidUntil": "2027-12-31",
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "priceCurrency": "EUR",
-                "description": "Wholesale export pricing available on request based on caliber and order volume."
-              },
-              "seller": {
-                "@type": "Organization",
-                "name": "Shahid Enterprises"
-              }
-            }
+            "image": "https://www.shahid-enterprises.com/images/afghani_casings.webp"
           }
         },
         {
@@ -164,25 +146,7 @@ export default function RootLayout({
             "name": "Natural Goat Casings",
             "description": "High-quality natural goat casings processed under HACCP guidelines. Available in multiple calibers for snack sticks, chorizo, and specialty sausages. Halal certified.",
             "category": "Natural Goat Casings",
-            "image": "https://www.shahid-enterprises.com/images/goat_casings.webp",
-            "offers": {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock",
-              "itemCondition": "https://schema.org/NewCondition",
-              "url": "https://www.shahid-enterprises.com/contact",
-              "priceCurrency": "EUR",
-              "price": "0",
-              "priceValidUntil": "2027-12-31",
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "priceCurrency": "EUR",
-                "description": "Wholesale export pricing available on request based on caliber and order volume."
-              },
-              "seller": {
-                "@type": "Organization",
-                "name": "Shahid Enterprises"
-              }
-            }
+            "image": "https://www.shahid-enterprises.com/images/goat_casings.webp"
           }
         }
       ]
@@ -194,7 +158,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${playfair.variable}`}>
       <head>
         {/* Google Search Console Verification */}
         <meta name="google-site-verification" content="APOSXTNHoD-4Kl13hgjjDZjgTwxNQDDNBhoE8zZXnMw" />

@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import styles from './Products.module.css';
@@ -81,24 +81,6 @@ export default function ProductsPage() {
           "brand": {
             "@type": "Brand",
             "name": "Shahid Enterprises"
-          },
-          "offers": {
-            "@type": "Offer",
-            "availability": "https://schema.org/InStock",
-            "itemCondition": "https://schema.org/NewCondition",
-            "url": "https://www.shahid-enterprises.com/contact",
-            "priceCurrency": "EUR",
-            "price": "0",
-            "priceValidUntil": "2027-12-31",
-            "priceSpecification": {
-              "@type": "PriceSpecification",
-              "priceCurrency": "EUR",
-              "description": "Wholesale export pricing available on request based on caliber and order volume."
-            },
-            "seller": {
-              "@type": "Organization",
-              "name": "Shahid Enterprises"
-            }
           }
         }
       },
@@ -114,24 +96,6 @@ export default function ProductsPage() {
           "brand": {
             "@type": "Brand",
             "name": "Shahid Enterprises"
-          },
-          "offers": {
-            "@type": "Offer",
-            "availability": "https://schema.org/InStock",
-            "itemCondition": "https://schema.org/NewCondition",
-            "url": "https://www.shahid-enterprises.com/contact",
-            "priceCurrency": "EUR",
-            "price": "0",
-            "priceValidUntil": "2027-12-31",
-            "priceSpecification": {
-              "@type": "PriceSpecification",
-              "priceCurrency": "EUR",
-              "description": "Wholesale export pricing available on request based on caliber and order volume."
-            },
-            "seller": {
-              "@type": "Organization",
-              "name": "Shahid Enterprises"
-            }
           }
         }
       }

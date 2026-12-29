@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import styles from './About.module.css';
 import heroStyles from '../PageHero.module.css';
@@ -40,6 +40,7 @@ export default function AboutPage() {
             alt="Shahid Enterprises heritage natural casing processing facility in Multan, Pakistan" 
             fill 
             priority 
+            loading="eager"
             className={heroStyles.heroImage}
             sizes="100vw"
           />

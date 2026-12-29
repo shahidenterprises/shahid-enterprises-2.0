@@ -10,7 +10,8 @@ export default function CookieConsent() {
   useEffect(() => {
     const consent = localStorage.getItem('cookie_consent');
     if (!consent) {
-      setShowBanner(true);
+      const rafId = requestAnimationFrame(() => setShowBanner(true));
+      return () => cancelAnimationFrame(rafId);
     }
   }, []);
 

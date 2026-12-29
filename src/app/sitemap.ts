@@ -1,7 +1,7 @@
 ﻿import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://shahid-enterprises.com';
+  const baseUrl = 'https://www.shahid-enterprises.com';
   const lastModified = new Date('2026-12-18');
 
   const routes = [

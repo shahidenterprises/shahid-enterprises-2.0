@@ -19,7 +19,8 @@ const HaccpCertificate: React.FC<{ className?: string }> = ({ className }) => {
       {/* Header Bar */}
       <div style={{
         padding: '12px 24px',
-        background: '#0b5d1e',
+        background: '#151515',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
         display: 'flex',
         alignItems: 'center',
         gap: '12px',

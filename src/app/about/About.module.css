@@ -1,5 +1,6 @@
 .storySection {
   padding: var(--section-padding) 0;
+  background: #000000;
 }
 
 .storyGrid {
@@ -13,10 +14,11 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4/3;
-  background: var(--color-bg-alt);
-  border-radius: var(--radius-xl);
+  background: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
 }
 
 .stImg {
@@ -25,23 +27,27 @@
 }
 
 .storyImage:hover .stImg {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .storyContent h3 {
-  margin-bottom: 0.85rem;
-  color: var(--color-text);
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  color: #ffffff;
 }
 
 .storyContent p {
-  margin-bottom: 0.85rem;
+  margin-bottom: 1rem;
   line-height: 1.7;
+  color: #a3a3a3;
 }
 
 /* Timeline */
 .timeline {
   padding: var(--section-padding) 0;
-  background: var(--color-bg-alt);
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .timelineList {
@@ -57,53 +63,74 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 2px;
-  background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08));
 }
 
 .timelineItem {
   position: relative;
-  margin-bottom: 2.5rem;
-  padding-left: 1.5rem;
+  margin-bottom: 1.75rem;
+  padding: 1.5rem 1.75rem;
+  background: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.timelineItem:hover {
+  transform: translateY(-4px) translateX(4px);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.timelineItem:hover::before {
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+  transform: scale(1.2);
 }
 
 .timelineItem::before {
   content: '';
   position: absolute;
-  left: -3.61rem; /* Precise alignment */
-  top: 0.4rem;
-  width: 12px;
-  height: 12px;
-  background: var(--color-primary);
+  left: -3.4rem;
+  top: 1.85rem;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
   border-radius: 50%;
-  border: 3px solid var(--color-bg-alt);
+  border: 3px solid #0a0a0a;
   z-index: 2;
-  box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.1);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
 }
 
 .timelineYear {
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  margin-bottom: 0.2rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a3a3a3;
+  margin-bottom: 0.35rem;
 }
 
 .timelineItem h4 {
   font-family: var(--font-body);
-  font-weight: 600;
-  margin-bottom: 0.35rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
   letter-spacing: -0.01em;
 }
 
 .timelineItem p {
   font-size: 0.9rem;
   line-height: 1.6;
+  color: #a3a3a3;
 }
 
 /* Values Grid */
 .valuesSection {
   padding: var(--section-padding) 0;
+  background: #000000;
 }
 
 .valuesGrid {
@@ -113,91 +140,136 @@
 }
 
 .valueCard {
+  position: relative;
   padding: 2.25rem 1.75rem;
-  background: #fff;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
-  transition: all var(--transition-base);
+  background: #171717;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
   text-align: center;
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow: hidden;
+}
+
+.valueCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(85% 65% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
 }
 
 .valueCard:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: transparent;
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+}
+
+.valueCard:hover::before {
+  opacity: 1;
 }
 
 .valueIcon {
   width: 48px;
   height: 48px;
   margin: 0 auto 1.15rem;
-  background: var(--color-bg-alt);
-  border-radius: 50%;
+  background: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary);
+  color: #ffffff;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.valueCard:hover .valueIcon {
+  transform: translateY(-2px) scale(1.06);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .valueCard h4 {
   font-family: var(--font-body);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 0.55rem;
   letter-spacing: -0.01em;
 }
 
 .valueCard p {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   line-height: 1.6;
+  color: #a3a3a3;
   flex: 1;
 }
 
 /* Quality */
 .qualitySection {
   padding: var(--section-padding) 0;
-  background: var(--color-bg-dark);
+  background: #050505;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .qualityGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .qualityStep {
+  position: relative;
+  overflow: hidden;
   text-align: center;
+  padding: 2rem 1.5rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #121214;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  height: 100%;
+}
+
+.qualityStep:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
 }
 
 .qualityNumber {
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--color-secondary);
-  opacity: 0.25;
-  margin-bottom: 0.4rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  background-image: linear-gradient(180deg, #ffffff 25%, #666666 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.6rem;
 }
 
 .qualityStep h4 {
-  color: #fff;
+  color: #ffffff;
   font-family: var(--font-body);
-  font-weight: 600;
-  margin-bottom: 0.4rem;
+  font-weight: 500;
+  margin-bottom: 0.45rem;
   letter-spacing: -0.01em;
 }
 
 .qualityStep p {
-  font-size: 0.86rem;
-  color: var(--color-text-on-dark-secondary);
+  font-size: 0.88rem;
+  color: #a3a3a3;
   line-height: 1.6;
 }
 
 /* Founder Section */
 .founderSection {
   padding: var(--section-padding) 0;
-  background: var(--color-bg);
+  background: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .founderGrid {
@@ -211,11 +283,11 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4/5;
-  background: var(--color-bg-alt);
-  border-radius: var(--radius-xl);
+  background: #171717;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--color-border-light);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .founderImage .stImg {
@@ -225,21 +297,34 @@
 }
 
 .founderContent h3 {
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.founderContent p {
+  margin-bottom: 1rem;
+  color: #a3a3a3;
+}
+
+.founderContent strong {
+  color: #ffffff;
 }
 
 .founderTitle {
   display: block;
-  font-size: 1rem;
-  color: var(--color-primary);
+  font-size: 0.78rem;
+  color: #a3a3a3;
   font-weight: 500;
-  margin-bottom: 1.25rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
 }
 
 /* Process Section */
 .processSection {
   padding: var(--section-padding) 0;
-  background: var(--color-bg-alt);
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .processGrid {
@@ -251,95 +336,137 @@
 
 .processCard {
   padding: 2.25rem 1.75rem;
-  background: #fff;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
-  transition: all var(--transition-base);
+  background: #171717;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
   display: flex;
   flex-direction: column;
   height: 100%;
   position: relative;
+  overflow: hidden;
+}
+
+.processCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(85% 65% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.processCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+}
+
+.processCard:hover::before {
+  opacity: 1;
 }
 
 .processNumber {
   position: absolute;
   top: 1.5rem;
   right: 1.5rem;
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  opacity: 0.15;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.22);
+  transition: color 0.3s ease;
+}
+
+.processCard:hover .processNumber {
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .processIcon {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   margin-bottom: 1.25rem;
-  background: var(--color-bg-alt);
-  border-radius: 50%;
+  background: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary);
+  color: #ffffff;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.processCard:hover .processIcon {
+  transform: translateY(-2px) scale(1.06);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .processCard h4 {
   font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 500;
+  color: #ffffff;
   margin-bottom: 0.5rem;
   letter-spacing: -0.01em;
 }
 
 .processCard p {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   line-height: 1.6;
+  color: #a3a3a3;
 }
-
 
 /* Gallery Section */
 .gallerySection {
   padding: var(--section-padding) 0;
+  background: #000000;
 }
 
 .galleryGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
   margin-top: 3rem;
 }
 
 .galleryItem {
   position: relative;
   aspect-ratio: 4/3;
-  border-radius: var(--radius-lg);
+  border-radius: 20px;
   overflow: hidden;
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border-light);
-  box-shadow: var(--shadow-sm);
+  background: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.galleryItem:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
 }
 
 /* Video Section */
 .videoSection {
   padding: var(--section-padding) 0;
-  background: var(--color-bg-alt);
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .videoCard {
   position: relative;
   width: 100%;
   aspect-ratio: 16/9;
-  border-radius: var(--radius-xl);
+  border-radius: 24px;
   overflow: hidden;
-  background: #000;
-  box-shadow: var(--shadow-xl);
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.75);
 }
 
 .factoryVideo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .videoOverlay {
@@ -348,19 +475,19 @@
   left: 0;
   right: 0;
   padding: 4rem 3rem 3rem;
-  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
-  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, transparent 100%);
+  color: #ffffff;
   z-index: 2;
 }
 
 .videoOverlay h3 {
-  color: #fff;
+  color: #ffffff;
   font-size: 2rem;
   margin-bottom: 0.5rem;
 }
 
 .videoOverlay p {
-  color: rgba(255,255,255,0.8);
+  color: #d4d4d4;
   max-width: 500px;
 }
 
@@ -368,7 +495,7 @@
   .storyGrid,
   .founderGrid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
   }
 
   .valuesGrid,
@@ -389,13 +516,13 @@
   .videoCard {
     aspect-ratio: 4/3;
   }
-  
+
   .videoOverlay {
     padding: 2.5rem 2rem 2rem;
   }
-  
+
   .videoOverlay h3 {
-    font-size: 1.75rem;
+    font-size: 1.65rem;
   }
 }
 
@@ -406,27 +533,30 @@
   .galleryGrid {
     grid-template-columns: 1fr;
   }
-  
+
   .videoOverlay {
-    padding: 2rem 1.5rem;
+    padding: 1.75rem 1.25rem;
   }
-  
+
   .videoOverlay h3 {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
 
   .timelineList {
-    padding-left: 2rem;
+    padding-left: 1.75rem;
+  }
+
+  .timelineItem {
+    padding: 1.25rem;
   }
 
   .timelineItem::before {
-    left: -2.4rem; /* Adjusted for smaller padding */
+    left: -2.05rem;
     width: 10px;
     height: 10px;
   }
 
   .timelineList::before {
-    left: 0.35rem; /* Center the line under the bullet */
+    left: 0;
   }
 }
-

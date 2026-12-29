@@ -1,22 +1,204 @@
 .testimonialsMain {
   padding: var(--section-padding) 0;
+  background: #000000;
+  overflow-x: clip;
+}
+
+.introText {
+  max-width: 780px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.introText p {
+  color: #a3a3a3;
+  line-height: 1.7;
+}
+
+/* =============================================================
+   DRIBBBLE ROTATING TESTIMONIAL STACK (Obsidian Monochrome)
+   ============================================================= */
+.stackSection {
+  position: relative;
+  margin: 0 auto 1.5rem;
+  padding: 0.5rem 0 1rem;
+}
+
+.stackBackdropSvg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1240px, 120vw);
+  height: 540px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stackStage {
+  position: relative;
+  z-index: 1;
+  padding: 210px 0;
+  outline: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.stackStage:focus-visible .stackCardActive {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.stackViewport {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-items: center;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.stackCard {
+  grid-row: 1;
+  grid-column: 1;
+  position: relative;
+  width: 100%;
+  min-height: 265px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.15rem 2.35rem;
+  border-radius: 22px;
+  border: 1px solid #424242;
+  background-color: #0d0d10;
+  background-image: linear-gradient(178deg, #2b2b2f 0.4%, #0d0d10 48%);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+  transform-origin: center center;
+  will-change: transform, filter, opacity;
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.stackCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(80% 60% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.stackCardActive {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88), 0 0 40px rgba(255, 255, 255, 0.04);
+}
+
+.stackCardActive::before {
+  opacity: 1;
+}
+
+.stackQuoteGlyph {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.75rem;
+  font-size: 4rem;
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0.14;
+  font-family: var(--font-body);
+  pointer-events: none;
+}
+
+.stackCardTop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.35rem;
+}
+
+.stackAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 2px solid #484848;
+  background: linear-gradient(160deg, #3a3a3a, #141414);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5f5f5;
+  font-weight: 600;
+  font-size: 0.86rem;
+  flex-shrink: 0;
+}
+
+.stackAuthorBlock {
+  min-width: 0;
+  flex: 1;
+}
+
+.stackAuthor {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+.stackMeta {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: #8c8c8c;
+  overflow-wrap: break-word;
+}
+
+.stackStars {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+  padding-right: 2.25rem;
+}
+
+.stackStar {
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+.stackText {
+  position: relative;
+  z-index: 2;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: #e2e2e2;
+  margin: 0;
 }
 
 .testimonialsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 
 .statsRow {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
-  padding: 2.5rem 0;
-  border-top: 1px solid var(--color-border-light);
-  border-bottom: 1px solid var(--color-border-light);
-  margin-bottom: 3rem;
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: #171717;
+  margin-bottom: 1rem;
 }
 
 .statBox {
@@ -24,38 +206,49 @@
 }
 
 .statBox .number {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
-  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background-image: linear-gradient(180deg, #ffffff 30%, #8a8a8a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   line-height: 1.1;
-  letter-spacing: -0.03em;
 }
 
 .statBox .label {
   display: block;
-  margin-top: 0.4rem;
-  font-size: 0.82rem;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  color: var(--color-text-light);
+  color: #a3a3a3;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 
 /* CTA */
 .testCta {
   text-align: center;
-  padding: 5rem 0;
-  background: var(--color-bg-alt);
+  padding: 5.5rem 0;
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
 }
 
 .testCta h2 {
   margin-bottom: 0.75rem;
+  background-image: linear-gradient(180deg, #3b3b3b 0%, #ffffff 50%, #3b3b3b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .testCta p {
-  max-width: 480px;
-  margin: 0 auto 1.75rem;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  color: #a3a3a3;
 }
 
 @media (max-width: 1024px) {
@@ -68,5 +261,47 @@
   .testimonialsGrid,
   .statsRow {
     grid-template-columns: 1fr;
+  }
+
+  .stackStage {
+    padding: 168px 0;
+  }
+
+  .stackCard {
+    min-height: 270px;
+    padding: 1.35rem 1.25rem;
+    border-radius: 18px;
+  }
+
+  .stackAvatar {
+    width: 40px;
+    height: 40px;
+    font-size: 0.78rem;
+  }
+
+  .stackAuthor {
+    font-size: 0.96rem;
+  }
+
+  .stackMeta {
+    font-size: 0.76rem;
+  }
+
+  .stackStars {
+    width: 100%;
+    margin-left: 0;
+    padding-right: 0;
+    margin-top: 0.25rem;
+  }
+
+  .stackQuoteGlyph {
+    top: 0.9rem;
+    right: 1.15rem;
+    font-size: 2.75rem;
+  }
+
+  .stackText {
+    font-size: 0.92rem;
+    line-height: 1.62;
   }
 }
